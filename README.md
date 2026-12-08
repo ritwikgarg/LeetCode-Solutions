@@ -279,6 +279,7 @@ Collection of LeetCode questions to ace the coding interview! - Created using [L
 | [1559-detect-cycles-in-2d-grid](https://github.com/ritwikgarg/LeetCode-Solutions/tree/main/1559-detect-cycles-in-2d-grid/) | Medium |
 | [1631-path-with-minimum-effort](https://github.com/ritwikgarg/LeetCode-Solutions/tree/main/1631-path-with-minimum-effort/) | Medium |
 | [1648-sell-diminishing-valued-colored-balls](https://github.com/ritwikgarg/LeetCode-Solutions/tree/main/1648-sell-diminishing-valued-colored-balls/) | Medium |
+| [2256-minimum-average-difference](https://github.com/ritwikgarg/LeetCode-Solutions/tree/main/2256-minimum-average-difference/) | Medium |
 | [2661-first-completely-painted-row-or-column](https://github.com/ritwikgarg/LeetCode-Solutions/tree/main/2661-first-completely-painted-row-or-column/) | Medium |
 ## Hash Table
 | Problem Name | Difficulty |
@@ -388,6 +389,7 @@ Collection of LeetCode questions to ace the coding interview! - Created using [L
 | Problem Name | Difficulty |
 | ------- | ------- |
 | [0528-random-pick-with-weight](https://github.com/ritwikgarg/LeetCode-Solutions/tree/main/0528-random-pick-with-weight/) | Medium |
+| [2256-minimum-average-difference](https://github.com/ritwikgarg/LeetCode-Solutions/tree/main/2256-minimum-average-difference/) | Medium |
 ## Randomized
 | Problem Name | Difficulty |
 | ------- | ------- |
