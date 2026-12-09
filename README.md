@@ -202,6 +202,7 @@ Collection of LeetCode questions to ace the coding interview! - Created using [L
 | [1047-remove-all-adjacent-duplicates-in-string](https://github.com/ritwikgarg/LeetCode-Solutions/tree/main/1047-remove-all-adjacent-duplicates-in-string/) | Easy |
 | [1143-longest-common-subsequence](https://github.com/ritwikgarg/LeetCode-Solutions/tree/main/1143-longest-common-subsequence/) | Medium |
 | [1209-remove-all-adjacent-duplicates-in-string-ii](https://github.com/ritwikgarg/LeetCode-Solutions/tree/main/1209-remove-all-adjacent-duplicates-in-string-ii/) | Medium |
+| [2301-match-substring-after-replacement](https://github.com/ritwikgarg/LeetCode-Solutions/tree/main/2301-match-substring-after-replacement/) | Hard |
 ## Backtracking
 | Problem Name | Difficulty |
 | ------- | ------- |
@@ -285,6 +286,7 @@ Collection of LeetCode questions to ace the coding interview! - Created using [L
 | [1631-path-with-minimum-effort](https://github.com/ritwikgarg/LeetCode-Solutions/tree/main/1631-path-with-minimum-effort/) | Medium |
 | [1648-sell-diminishing-valued-colored-balls](https://github.com/ritwikgarg/LeetCode-Solutions/tree/main/1648-sell-diminishing-valued-colored-balls/) | Medium |
 | [2256-minimum-average-difference](https://github.com/ritwikgarg/LeetCode-Solutions/tree/main/2256-minimum-average-difference/) | Medium |
+| [2301-match-substring-after-replacement](https://github.com/ritwikgarg/LeetCode-Solutions/tree/main/2301-match-substring-after-replacement/) | Hard |
 | [2661-first-completely-painted-row-or-column](https://github.com/ritwikgarg/LeetCode-Solutions/tree/main/2661-first-completely-painted-row-or-column/) | Medium |
 ## Hash Table
 | Problem Name | Difficulty |
@@ -304,6 +306,7 @@ Collection of LeetCode questions to ace the coding interview! - Created using [L
 | [0752-open-the-lock](https://github.com/ritwikgarg/LeetCode-Solutions/tree/main/0752-open-the-lock/) | Medium |
 | [0863-all-nodes-distance-k-in-binary-tree](https://github.com/ritwikgarg/LeetCode-Solutions/tree/main/0863-all-nodes-distance-k-in-binary-tree/) | Medium |
 | [0987-vertical-order-traversal-of-a-binary-tree](https://github.com/ritwikgarg/LeetCode-Solutions/tree/main/0987-vertical-order-traversal-of-a-binary-tree/) | Hard |
+| [2301-match-substring-after-replacement](https://github.com/ritwikgarg/LeetCode-Solutions/tree/main/2301-match-substring-after-replacement/) | Hard |
 | [2385-amount-of-time-for-binary-tree-to-be-infected](https://github.com/ritwikgarg/LeetCode-Solutions/tree/main/2385-amount-of-time-for-binary-tree-to-be-infected/) | Medium |
 | [2661-first-completely-painted-row-or-column](https://github.com/ritwikgarg/LeetCode-Solutions/tree/main/2661-first-completely-painted-row-or-column/) | Medium |
 ## Linked List
@@ -448,6 +451,7 @@ Collection of LeetCode questions to ace the coding interview! - Created using [L
 | Problem Name | Difficulty |
 | ------- | ------- |
 | [0572-subtree-of-another-tree](https://github.com/ritwikgarg/LeetCode-Solutions/tree/main/0572-subtree-of-another-tree/) | Easy |
+| [2301-match-substring-after-replacement](https://github.com/ritwikgarg/LeetCode-Solutions/tree/main/2301-match-substring-after-replacement/) | Hard |
 ## Hash Function
 | Problem Name | Difficulty |
 | ------- | ------- |
