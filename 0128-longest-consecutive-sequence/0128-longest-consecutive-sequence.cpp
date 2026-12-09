@@ -1,31 +1,33 @@
 class Solution {
 public:
     int longestConsecutive(vector<int>& nums) {
-        // Idea: put all elements inside a set for O(1) lookups
-        // Then iterate through the array checking if --currElem exists in the map or not
-        // If it does, then the currNum cannot be the start of a sequence
-        // If it does not, then currNum is the start of a sequence
-
         int n = nums.size();
-        if (n==0) return 0;
-        unordered_set <int> elemSet;
-
-        for (int i=0; i<n; i++) {
-            elemSet.insert(nums[i]);
+        unordered_set<int> elemSet;
+        if (n==0) {
+            return 0;
         }
 
-        int maxLen = 1;
-        for (auto it: elemSet) {
-            int len = 1;
-            if (elemSet.find(it-1) != elemSet.end()) {
-                continue;
-            } else {
-                while (elemSet.find(++it) != elemSet.end()) {
+        for (int ele: nums) {
+            elemSet.insert(ele);
+        }
+
+        int longest = 1;
+        for (int element: elemSet) {
+
+            if (elemSet.count(element-1) != 0) continue;
+
+            int len = 0;
+            for (int i=0; i<elemSet.size(); i++) {
+                if (elemSet.count(element) == 1) {
                     len++;
+                    element = element + 1;
+                } else {
+                    break;
                 }
             }
-            maxLen = max(len, maxLen);
+            longest = max(longest, len);
         }
-        return maxLen;
+
+        return longest;
     }
 };
