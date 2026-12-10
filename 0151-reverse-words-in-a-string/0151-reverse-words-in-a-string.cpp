@@ -1,27 +1,26 @@
 class Solution {
 public:
     string reverseWords(string s) {
+        int n = s.size();
         reverse(s.begin(), s.end());
 
-        int n = s.size();
-        int i = 0, j = 0;
+        int write = 0;
 
-        while (i < n) {
-            while (i < n && s[i] == ' ') i++; // skip spaces
-            if (i >= n) break;
+        for (int i=0; i<n; i++) {
 
-            if (j > 0) s[j++] = ' '; // add one space
+            if (s[i] == ' ') continue;
 
-            int start = j;
+            if (write>0) s[write++] = ' ';
 
-            while (i < n && s[i] != ' ') {
-                s[j++] = s[i++];
+            int start = write;
+            while(i<n && s[i] != ' ') {
+                s[write++] = s[i++];
             }
 
-            reverse(s.begin() + start, s.begin() + j);
+            reverse(s.begin() + start, s.begin() + write);
         }
+        s.resize(write);
 
-        s.resize(j);
         return s;
     }
 };
