@@ -2,31 +2,18 @@ class Solution {
 public:
     vector<int> arrayChange(vector<int>& nums, vector<vector<int>>& operations) {
         
-        unordered_map<int, int> mappings;
-        unordered_map<int, int> revMap;
+        unordered_map<int, int> mappings;   // old -> final value
 
-        int n = nums.size();
-        int m = operations.size();
-
-        for (int i=0; i<m; i++) {
-            int key = operations[i][0];
-            int value = operations[i][1];
-
-            if (revMap.find(key) != revMap.end()) {
-                mappings[revMap[key]] = value;
-                revMap[value] = revMap[key];
-            } else {
-                mappings[key] = value;
-                revMap[value] = key;
-            }
+        for (int i = operations.size()-1; i >= 0; i--) {
+            int oldVal = operations[i][0];
+            int newVal = operations[i][1];
+            mappings[oldVal] = mappings.count(newVal) ? mappings[newVal] : newVal;
         }
 
-        for (int i=0; i<n; i++) {
-            if (mappings.find(nums[i]) != mappings.end()) {
-                nums[i] = mappings[nums[i]];
-            }
+        for (int& x : nums) {
+            if (mappings.count(x)) x = mappings[x];
         }
-
         return nums;
+
     }
 };
