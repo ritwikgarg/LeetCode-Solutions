@@ -1,51 +1,25 @@
 class Solution {
 public:
     vector<vector<int>> findFarmland(vector<vector<int>>& land) {
-        int m = land.size(); //rows
-        int n = land[0].size(); //cols
+        int m = land.size(), n = land[0].size();
+        vector<vector<int>> res;
 
-        vector<vector<int>> group;
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
+                bool isTopLeft = land[i][j] == 1
+                              && (i == 0 || land[i-1][j] == 0)
+                              && (j == 0 || land[i][j-1] == 0);
+                if (!isTopLeft) continue;
 
-        for (int i=0; i<m; i++) {
-            for (int j=0; j<n; j++) {
+                int r = i;
+                while (r + 1 < m && land[r+1][j] == 1) r++;   // walk down
 
-                if (land[i][j] == 1) {
-                    findGroupSize(land, i, j, m, n, group);
-                }
+                int c = j;
+                while (c + 1 < n && land[i][c+1] == 1) c++;   // walk right
+
+                res.push_back({i, j, r, c});
             }
         }
-
-        return group;
-    }
-
-    void findGroupSize(vector<vector<int>>& land, int row, int col, int m, int n, vector<vector<int>>& group) {
-        int startRow = row;
-        int startCol = col;
-
-        int endRow = row;
-        int endCol = col;
-        for (int i=row; i<m; i++) {
-            if (land[i][col] == 1) {
-                endRow = i;
-            } else {
-                break;
-            }
-        }
-
-        for (int j=col; j<n; j++) {
-            if (land[row][j] == 1) {
-                endCol = j;
-            } else {
-                break;
-            }
-        }
-
-        group.push_back({startRow, startCol, endRow, endCol});
-
-        for (int i=startRow; i<=endRow; i++) {
-            for (int j=startCol; j<=endCol; j++) {
-                land[i][j] = -1;
-            }
-        }
+        return res;
     }
 };
