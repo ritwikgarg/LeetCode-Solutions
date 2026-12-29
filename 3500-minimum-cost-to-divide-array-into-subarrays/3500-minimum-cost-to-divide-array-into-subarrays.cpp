@@ -1,30 +1,37 @@
-#include <algorithm>
-#include <climits>
-#include <vector>
-using namespace std;
-
 class Solution {
 public:
-    long long minimumCost(vector<int>& nums, vector<int>& cost, int k) {
+    typedef long long ll;
+    ll minimumCost(vector<int>& nums, vector<int>& cost, int k) {
         int n = nums.size();
-        vector<long long> P(n + 1), C(n + 1);
 
-        for (int i = 0; i < n; ++i) {
-            P[i + 1] = P[i] + nums[i];
-            C[i + 1] = C[i] + cost[i];
+        vector<ll> prefixNums(n), prefixCost(n);
+
+        prefixNums[0] = nums[0];
+        prefixCost[0] = cost[0];
+        for (int i = 1; i < n; i++) {
+            prefixNums[i] = prefixNums[i - 1] + nums[i];
+            prefixCost[i] = prefixCost[i - 1] + cost[i];
         }
 
-        vector<long long> dp(n + 1, LLONG_MAX);
-        dp[0] = 0;
+        ll dp[1001];
+        dp[n] = 0; // base case
 
-        for (int l = 0; l < n; ++l) {
-            long long base = dp[l] + k * (C[n] - C[l]);
-            for (int r = l + 1; r <= n; ++r) {
-                long long candidate = base + P[r] * (C[r] - C[l]);
-                dp[r] = min(dp[r], candidate);
+        for (int l = n - 1; l >= 0; l--) {
+
+            ll costBeforeStart  = (l > 0) ? prefixCost[l - 1] : 0;
+            ll remainingCostSum = prefixCost[n - 1] - costBeforeStart;
+
+            ll best = LLONG_MAX;
+            for (int r = l; r < n; r++) {
+                ll subarrayCostSum = prefixCost[r] - costBeforeStart;
+
+                ll currentCost = prefixNums[r] * subarrayCostSum + k * remainingCostSum;
+
+                best = min(best, currentCost + dp[r + 1]); // solve(r+1)
             }
+            dp[l] = best;
         }
 
-        return dp[n];
+        return dp[0]; // solve(0)
     }
 };
