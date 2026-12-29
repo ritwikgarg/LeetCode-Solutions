@@ -2,52 +2,54 @@ class Solution {
 public:
     int sumSubarrayMins(vector<int>& arr) {
         int n = arr.size();
-        vector<int> pseIdx = prevSmallerElementIdx(arr);
-        vector<int> nseIdx = nextSmallerElementIdx(arr);
 
+        if (n==1) return arr[0];
+
+        vector<int> nseeIdx = nextSmallestEqualElement(arr, n);
+        vector<int> pseIdx = prevSmallestElement(arr, n);
+
+        int ans = 0;
         int mod = 1e9+7;
-        int minSum = 0;
         for (int i=0; i<n; i++) {
-            minSum = (minSum+(((arr[i] * 1LL * (nseIdx[i] - i))%mod) * 1LL * (i - pseIdx[i]))%mod)%mod;
+            ans = (ans + (arr[i] * ((i - pseIdx[i]) * 1LL * (nseeIdx[i] - i))%mod)%mod)%mod;
         }
 
-        return minSum;
+        return ans;
     }
 
-    vector<int> nextSmallerElementIdx(vector<int>& nums) {
-        stack<int> st; 
-        int n = nums.size();
-        vector<int> nseIdx (n, 0);
+    vector<int> nextSmallestEqualElement(vector<int>& arr, int n) {
+        stack<int> st;
+        vector<int> nsee (n, 0);
 
         for (int i=n-1; i>=0; i--) {
-            while (!st.empty() && nums[st.top()] >= nums[i]) {
+
+            while (!st.empty() && arr[st.top()] > arr[i]) {
                 st.pop();
             }
 
-            nseIdx[i] = (st.empty()) ? n : st.top();
+            nsee[i] = st.empty() ? n : st.top();
 
             st.push(i);
         }
-        return nseIdx;
+
+        return nsee;
     }
 
-    vector<int> prevSmallerElementIdx(vector<int>& nums) {
-        stack<int> st; //stores indices
-        int n = nums.size();
-        vector<int> pseIdx (n, 0);
+    vector<int> prevSmallestElement(vector<int>& arr, int n) {
+        stack<int> st;
+        vector<int> pse (n, 0);
 
         for (int i=0; i<n; i++) {
-            while (!st.empty() && nums[st.top()] > nums[i]) {
+
+            while (!st.empty() && arr[st.top()] >= arr[i]) {
                 st.pop();
             }
 
-            pseIdx[i] = (st.empty()) ? -1 : st.top();
+            pse[i] = st.empty() ? -1 : st.top();
 
             st.push(i);
         }
 
-        return pseIdx;
+        return pse;
     }
-
-
 };
